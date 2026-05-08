@@ -1,5 +1,25 @@
 #!/bin/sh
 
+# Some Windows IDE/git GUIs spawn hooks with a PATH that lacks Node.js.
+# Probe common install locations and prepend the first match.
+if ! command -v npm >/dev/null 2>&1; then
+  for candidate in \
+    "/c/nvm4w/nodejs" \
+    "/c/Program Files/nodejs" \
+    "/c/Program Files (x86)/nodejs"; do
+    if [ -x "$candidate/npm.cmd" ] || [ -x "$candidate/npm" ]; then
+      PATH="$candidate:$PATH"
+      export PATH
+      break
+    fi
+  done
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "✗ npm not found on PATH. Install Node.js 20+ or add it to PATH." >&2
+  exit 1
+fi
+
 echo "Running lint and tests in parallel..."
 
 LINT_OUT=$(mktemp)

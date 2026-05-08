@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "createdAt": "2026-05-08T03:15:08.762Z",
+  "scope": "project",
+  "operation": "change-to-agents",
+  "entries": [
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.agents\\commands",
+      "kind": "dir",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.claude\\commands",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.factory\\commands",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.codex\\prompts",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.opencode\\commands",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.cursor\\commands",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.gemini\\commands",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.agent\\workflows",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.agents\\hooks",
+      "kind": "dir",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.claude\\hooks",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.factory\\hooks",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.claude\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.factory\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.codex\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.opencode\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.cursor\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.gemini\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.agent\\skills",
+      "kind": "symlink",
+      "action": "create"
+    },
+    {
+      "originalPath": "D:\\ESA200\\claude-course\\wiwynn-ai-workshop-0508\\.github\\skills",
+      "kind": "symlink",
+      "action": "create"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+schema: spec-driven
+
+# Project context shown to AI when creating artifacts.
+context: |
+  專案名稱: wiwynn-ai-workshop-0508
+  雙重定位: (1) AI 課程的 Agent Skills 練習場 (2) Vehicle Management System (VMS) MVP 前端
+
+  Tech stack:
+  - Node.js >= 20，ESM ("type": "module")
+  - 前端: React 18 + Vite 5，path alias "@/" → src/
+  - 路由: React Router v6 (BrowserRouter，nested routes + ProtectedRoute / RoleGuard)
+  - Server state: TanStack Query；全域 client state 僅 AuthContext (auth)
+  - UI: shadcn/ui (copy-into-repo 模式) + Tailwind CSS + lucide-react；toast 使用 sonner
+  - 表單: react-hook-form + zod (透過 @hookform/resolvers)；圖表: recharts
+  - Mock 後端: MSW v2 (Service Worker 模式)，無真實後端；資料存在 src/mocks/db.js 內存中，重新整理即重置
+  - 測試: Jest 29 (ESM via --experimental-vm-modules)；Lint: ESLint 9 flat config
+  - Git hook: husky pre-commit 並行執行 lint + test
+
+  Domain:
+  - VMS 角色模型: admin (可存取儀表板/車輛/員工)、user (只可存取儀表板/車輛)
+  - 受保護端點命名空間: /api/**；Auth header: "Authorization: Bearer mock-token-<role>-<timestamp>"
+  - 主要 capabilities: auth, dashboard, vehicles, employees, mock-api, app-shell
+  - localStorage 儲存 token 與 user (僅 MVP 等級安全要求；無加密、無 refresh token)
+
+  Conventions:
+  - 註解、敘述、commit message body 使用繁體中文；識別字 (檔名/函式/API 路徑/套件名) 使用英文
+  - Conventional Commits：type(scope): subject (subject 用繁中即可)；範例: feat(echo): 新增 echo skill 與對應測試
+  - 前端一律透過 src/lib/api.js 的 apiFetch 呼叫 API；401 處理集中在該 wrapper，元件內不重複處理
+  - Mock handlers 必須透過 src/mocks/auth-middleware.js 的 requireAuth / requireAdmin 做權限檢查
+  - 引入路徑使用 "@/..."，不要用相對路徑往上跳
+  - src/skills/echo.js 故意保留 ESLint 違規 (no-var、eqeqeq、no-console 等)，作為 skill 練習素材，不要修
+  - shadcn 元件以 CLI 加入到 src/components/ui/，不要手刻
+
+# Per-artifact rules.
+rules:
+  proposal:
+    - 使用四個固定段落: "## Why" / "## What Changes" / "## Capabilities" / "## Impact"
+    - "## Capabilities" 下需要分 "### New Capabilities" 與 "### Modified Capabilities" 兩個子段；若無變動以 HTML 註解標示「無」
+    - "## What Changes" 條列具體新增/修改的功能或檔案類別，並明示 Non-goals (例: 不實作密碼加密、不要求測試覆蓋率)
+    - 提案內容控制在 500 字以內，避免重複設計細節（細節留給 design.md）
+
+  design:
+    - 使用段落: "## Context" / "## Goals / Non-Goals" / "## Decisions" / 必要時加入 "## Risks" 或 "## Open Questions"
+    - 每個重要技術決策以 "### D{n}. <主題>" 標題呈現，內含「選擇理由」與「替代方案」兩段，方便日後回顧
+    - 涉及外部套件選擇時，明示為何不選擇常見替代品 (e.g. Next.js / Redux Toolkit / Mirage JS)
+    - 路由結構、權限模型、資料流向類決策需附上對應的檔案路徑或 capability 名稱
+
+  tasks:
+    - 以 "## {n}. <主題>" 為一級分組 (例如「工具鏈與專案骨架」、「MSW Mock 後端」、「頁面：登入」)
+    - 每個任務為 "- [ ] {n}.{m} 描述"；完成時改為 "- [x]"
+    - 任務描述需可在 1~2 小時內完成，並指出影響的具體檔案路徑 (例: 新增 src/mocks/handlers/vehicles.js)
+    - 涉及 UI 的任務必須附上手動驗收步驟 (golden path + 邊界案例)
+
+  spec:
+    - 段落以 "## ADDED Requirements" / "## MODIFIED Requirements" / "## REMOVED Requirements" 區分
+    - 每條需求使用 "### Requirement: <名稱>"，描述句以 "系統 SHALL ..." 表達
+    - 至少包含一個 "#### Scenario:" 區塊，使用 **WHEN** / **THEN** (必要時 **GIVEN**) 條列
+    - capability 命名與目錄一致 (auth / vehicles / employees / dashboard / app-shell / mock-api)；新增 capability 需同步更新 proposal 的 Capabilities 段
