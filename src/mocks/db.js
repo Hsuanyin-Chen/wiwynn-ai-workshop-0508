@@ -25,6 +25,63 @@ export const employees = [
 
 export const generateId = nextId;
 
+// 活動紀錄：以 unshift 維持新→舊順序，重整即重置
+const SEED_NOW = Date.now();
+const seedAt = (minutesAgo) =>
+  new Date(SEED_NOW - minutesAgo * 60_000).toISOString();
+
+export const activityLogs = [
+  {
+    id: "log-seed-3",
+    timestamp: seedAt(2),
+    actorId: "u-1",
+    actorName: "系統管理員",
+    actorRole: "admin",
+    action: "vehicle.create",
+    targetType: "vehicle",
+    targetId: "v-0006",
+    targetLabel: "MNO-1111",
+  },
+  {
+    id: "log-seed-2",
+    timestamp: seedAt(15),
+    actorId: "u-2",
+    actorName: "一般使用者",
+    actorRole: "user",
+    action: "auth.login",
+    targetType: "auth",
+    targetId: null,
+    targetLabel: null,
+  },
+  {
+    id: "log-seed-1",
+    timestamp: seedAt(60),
+    actorId: "u-1",
+    actorName: "系統管理員",
+    actorRole: "admin",
+    action: "employee.update",
+    targetType: "employee",
+    targetId: "e-0001",
+    targetLabel: "王大明",
+  },
+];
+
+let _logSeq = 0;
+export function appendActivityLog(entry) {
+  try {
+    const log = {
+      id: `log-${Date.now()}-${(++_logSeq).toString().padStart(4, "0")}`,
+      timestamp: new Date().toISOString(),
+      ...entry,
+    };
+    activityLogs.unshift(log);
+    return log;
+  } catch (err) {
+    console.warn("[activity-log] append failed", err);
+    return null;
+  }
+}
+
 // 提供 dashboard 用的衍生資料
 export function getMonthlyAdded() {
   const months = ["1月", "2月", "3月", "4月", "5月", "6月"];
