@@ -1,6 +1,6 @@
 import { http, HttpResponse, delay } from "msw";
-import { requireAdmin } from "@/mocks/auth-middleware";
-import { employees, generateId } from "@/mocks/db";
+import { requireAdmin, getActorFromRequest } from "@/mocks/auth-middleware";
+import { employees, generateId, appendActivityLog } from "@/mocks/db";
 
 export const employeeHandlers = [
   http.get("/api/employees", async ({ request }) => {
@@ -24,6 +24,16 @@ export const employeeHandlers = [
       email: body.email,
     };
     employees.push(newItem);
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "employee.create",
+        targetType: "employee",
+        targetId: newItem.id,
+        targetLabel: newItem.name,
+      });
+    }
     return HttpResponse.json(newItem, { status: 201 });
   }),
 
@@ -44,6 +54,16 @@ export const employeeHandlers = [
       title: body.title,
       email: body.email,
     };
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "employee.update",
+        targetType: "employee",
+        targetId: employees[idx].id,
+        targetLabel: employees[idx].name,
+      });
+    }
     return HttpResponse.json(employees[idx]);
   }),
 
@@ -55,7 +75,18 @@ export const employeeHandlers = [
       return HttpResponse.json({ message: "Employee not found" }, { status: 404 });
     }
     await delay(250);
+    const removed = employees[idx];
     employees.splice(idx, 1);
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "employee.delete",
+        targetType: "employee",
+        targetId: removed.id,
+        targetLabel: removed.name,
+      });
+    }
     return new HttpResponse(null, { status: 204 });
   }),
 ];

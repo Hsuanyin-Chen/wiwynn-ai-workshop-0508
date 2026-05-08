@@ -1,6 +1,6 @@
 import { http, HttpResponse, delay } from "msw";
-import { requireAuth } from "@/mocks/auth-middleware";
-import { vehicles, generateId } from "@/mocks/db";
+import { requireAuth, getActorFromRequest } from "@/mocks/auth-middleware";
+import { vehicles, generateId, appendActivityLog } from "@/mocks/db";
 
 export const vehicleHandlers = [
   http.get("/api/vehicles", async ({ request }) => {
@@ -24,6 +24,16 @@ export const vehicleHandlers = [
       createdAt: new Date().toISOString().slice(0, 10),
     };
     vehicles.push(newItem);
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "vehicle.create",
+        targetType: "vehicle",
+        targetId: newItem.id,
+        targetLabel: newItem.plate,
+      });
+    }
     return HttpResponse.json(newItem, { status: 201 });
   }),
 
@@ -43,6 +53,16 @@ export const vehicleHandlers = [
       year: Number(body.year),
       status: body.status,
     };
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "vehicle.update",
+        targetType: "vehicle",
+        targetId: vehicles[idx].id,
+        targetLabel: vehicles[idx].plate,
+      });
+    }
     return HttpResponse.json(vehicles[idx]);
   }),
 
@@ -54,7 +74,18 @@ export const vehicleHandlers = [
       return HttpResponse.json({ message: "Vehicle not found" }, { status: 404 });
     }
     await delay(250);
+    const removed = vehicles[idx];
     vehicles.splice(idx, 1);
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "vehicle.delete",
+        targetType: "vehicle",
+        targetId: removed.id,
+        targetLabel: removed.plate,
+      });
+    }
     return new HttpResponse(null, { status: 204 });
   }),
 ];
