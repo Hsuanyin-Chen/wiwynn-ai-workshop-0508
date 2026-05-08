@@ -8,6 +8,7 @@ import { LoginPage } from "@/pages/LoginPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { VehiclesPage } from "@/pages/VehiclesPage";
 import { EmployeesPage } from "@/pages/EmployeesPage";
+import { ActivityLogsPage } from "@/pages/ActivityLogsPage";
 import { ForbiddenPage } from "@/pages/ForbiddenPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { queryClient } from "@/lib/queryClient";
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/vehicles" element={<VehiclesPage />} />
             <Route path="/employees" element={<EmployeesPage />} />
+            <Route path="/activity-logs" element={<ActivityLogsPage />} />
             <Route path="/forbidden" element={<ForbiddenPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />

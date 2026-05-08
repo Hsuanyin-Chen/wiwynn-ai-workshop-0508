@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Car,
+  History,
   LayoutDashboard,
   LogOut,
   Users,
@@ -60,6 +61,12 @@ export function AppLayout() {
             <NavLink to="/employees" className={navLinkClass}>
               <Users className="h-4 w-4" />
               員工管理
+            </NavLink>
+          )}
+          {isAdmin && (
+            <NavLink to="/activity-logs" className={navLinkClass}>
+              <History className="h-4 w-4" />
+              使用者紀錄
             </NavLink>
           )}
         </nav>
