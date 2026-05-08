@@ -1,5 +1,6 @@
 import { http, HttpResponse, delay } from "msw";
-import { users } from "@/mocks/db";
+import { users, appendActivityLog } from "@/mocks/db";
+import { getActorFromRequest } from "@/mocks/auth-middleware";
 
 export const authHandlers = [
   http.post("/api/auth/login", async ({ request }) => {
@@ -16,14 +17,33 @@ export const authHandlers = [
       );
     }
     const token = `mock-token-${found.role}-${Date.now()}`;
+    appendActivityLog({
+      actorId: found.id,
+      actorName: found.name,
+      actorRole: found.role,
+      action: "auth.login",
+      targetType: "auth",
+      targetId: null,
+      targetLabel: null,
+    });
     return HttpResponse.json({
       token,
       user: { id: found.id, name: found.name, username: found.username, role: found.role },
     });
   }),
 
-  http.post("/api/auth/logout", async () => {
+  http.post("/api/auth/logout", async ({ request }) => {
     await delay(150);
+    const actor = getActorFromRequest(request);
+    if (actor) {
+      appendActivityLog({
+        ...actor,
+        action: "auth.logout",
+        targetType: "auth",
+        targetId: null,
+        targetLabel: null,
+      });
+    }
     return new HttpResponse(null, { status: 204 });
   }),
 ];

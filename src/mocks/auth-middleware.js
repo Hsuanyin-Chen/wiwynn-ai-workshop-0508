@@ -1,4 +1,5 @@
 import { HttpResponse } from "msw";
+import { users } from "@/mocks/db";
 
 // token 格式: mock-token-<role>-<timestamp>
 export function parseToken(request) {
@@ -8,6 +9,15 @@ export function parseToken(request) {
   const match = /^mock-token-(admin|user)-\d+$/.exec(token);
   if (!match) return null;
   return { role: match[1], token };
+}
+
+// token 內僅含 role；MVP 以「同 role 第一位使用者」推導 actor。
+export function getActorFromRequest(request) {
+  const session = parseToken(request);
+  if (!session) return null;
+  const u = users.find((x) => x.role === session.role);
+  if (!u) return null;
+  return { actorId: u.id, actorName: u.name, actorRole: u.role };
 }
 
 export function unauthorized() {

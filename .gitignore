@@ -56,3 +56,6 @@ Desktop.ini
 #   openspec/     OpenSpec changes, specs, archives
 !.claude/
 !openspec/
+
+# ---------- PR description scratch file (auto-generated) ----------
+pr-review.md
